@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:neo_os/features/auth/presentation/login.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:neo_os/features/auth/presentation/logorreg.dart';
+import 'package:neo_os/features/home.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class IntroPage extends StatefulWidget {
@@ -14,7 +15,7 @@ class IntroPage extends StatefulWidget {
 class _IntroPageState extends State<IntroPage> {
   @override
   Widget build(BuildContext context) {
-    return widget.introSeen ? LoginPage() : Onboard();
+    return widget.introSeen ? Home_auth() : Onboard();
   }
 }
 
@@ -28,7 +29,7 @@ class Onboard extends StatelessWidget {
     pref.setBool('SeenIntro', true);
 
     if (!c.mounted) return;
-    Navigator.pushReplacement(c, MaterialPageRoute(builder: (_)=>LoginPage()));
+    Navigator.pushReplacement(c, MaterialPageRoute(builder: (_)=>Logorreg()));
   }
 
   @override

@@ -1,22 +1,52 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:neo_os/features/auth/data/authforuser.dart';
+import 'package:neo_os/features/auth/domain/user.dart';
+import 'package:neo_os/features/home.dart';
+import 'package:neo_os/widgets/snackbar.dart';
 
 class LoginPage extends StatefulWidget {
-  const LoginPage({super.key});
+  final VoidCallback? onToggle;
+  const LoginPage({super.key, this.onToggle});
 
   @override
   State<LoginPage> createState() => _LoginPageState();
 }
 
 class _LoginPageState extends State<LoginPage> {
-  late TextEditingController username;
+  late TextEditingController email;
   late TextEditingController password;
+  bool _isLoading = false;
 
-  void login()
-  {
-    
+  @override
+  void initState() {
+    super.initState();
+    email = TextEditingController();
+    password = TextEditingController();
   }
-  
+
+  void login(BuildContext c) async {
+    setState(() {
+      _isLoading = true; // Start loading
+    });
+    try {
+      User user = await loginWithEmail(email.text, password.text);
+      if (user.token != null) {
+        await saveToken(user.token!);
+        Navigator.pushReplacement(
+          c,
+          MaterialPageRoute(builder: (_) => Home(name: '')),
+        );
+      }
+    } catch (e) {
+      showCustomSnackBar(context, e.toString());
+    } finally {
+      setState(() {
+        _isLoading = false; // Stop loading
+      });
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     return Stack(
@@ -56,7 +86,7 @@ class _LoginPageState extends State<LoginPage> {
                 child: Padding(
                   padding: const EdgeInsets.symmetric(horizontal: 8),
                   child: Text(
-                    'User/Email',
+                    'Email',
                     style: TextStyle(
                       fontSize: 16,
                       decoration: TextDecoration.none,
@@ -71,7 +101,7 @@ class _LoginPageState extends State<LoginPage> {
                   Material(
                     type: MaterialType.transparency,
                     child: TextField(
-                      controller: username,
+                      controller: email,
                       decoration: InputDecoration(
                         border: InputBorder.none,
                         filled: false,
@@ -119,7 +149,12 @@ class _LoginPageState extends State<LoginPage> {
                 child: Padding(
                   padding: const EdgeInsets.symmetric(horizontal: 12),
                   child: ElevatedButton(
-                    onPressed: () {},
+                    onPressed: _isLoading
+                        ? null
+                        : () {
+                            // Disable button while loading
+                            login(context);
+                          },
                     style: ElevatedButton.styleFrom(
                       backgroundColor: const Color.fromARGB(255, 158, 184, 230),
                       foregroundColor: Colors.black,
@@ -129,12 +164,48 @@ class _LoginPageState extends State<LoginPage> {
                         ),
                       ),
                     ),
-                    child: Text('Login'),
+                    child: _isLoading
+                        ? SizedBox(
+                            width: 24,
+                            height: 24,
+                            child: CircularProgressIndicator(
+                              color: Colors.white,
+                            ),
+                          )
+                        : Text('Login'),
                   ),
                 ),
               ),
 
-              SizedBox(height: 190),
+              SizedBox(height: 10),
+
+              Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Text(
+                    'Don\'t have account?',
+                    style: TextStyle(
+                      color: Colors.black,
+                      fontSize: 14,
+                      decoration: TextDecoration.none,
+                    ),
+                  ),
+                  SizedBox(width: 5),
+                  GestureDetector(
+                    onTap: widget.onToggle,
+                    child: Text(
+                      'Register',
+                      style: TextStyle(
+                        color: const Color.fromARGB(255, 0, 70, 175),
+                        fontSize: 14,
+                        decoration: TextDecoration.none,
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+
+              SizedBox(height: 150),
             ],
           ),
         ),
