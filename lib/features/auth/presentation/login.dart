@@ -4,6 +4,7 @@ import 'package:neo_os/features/auth/data/authforuser.dart';
 import 'package:neo_os/features/auth/domain/user.dart';
 import 'package:neo_os/features/home.dart';
 import 'package:neo_os/widgets/snackbar.dart';
+import 'package:neo_os/widgets/text.dart';
 
 class LoginPage extends StatefulWidget {
   final VoidCallback? onToggle;
@@ -26,6 +27,15 @@ class _LoginPageState extends State<LoginPage> {
   }
 
   void login(BuildContext c) async {
+    if(email.text.isEmpty){
+      showCustomSnackBar(context, 'Email can\'t be empty');
+      return;
+    }
+    if(password.text.isEmpty){
+      showCustomSnackBar(context, 'Password can\'t be empty');
+      return;
+    }
+
     setState(() {
       _isLoading = true; // Start loading
     });
@@ -81,68 +91,9 @@ class _LoginPageState extends State<LoginPage> {
                 ),
               ),
 
-              Align(
-                alignment: AlignmentGeometry.centerLeft,
-                child: Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 8),
-                  child: Text(
-                    'Email',
-                    style: TextStyle(
-                      fontSize: 16,
-                      decoration: TextDecoration.none,
-                      color: Colors.black87,
-                    ),
-                  ),
-                ),
-              ),
-              Stack(
-                children: [
-                  SvgPicture.asset('assets/icons/Text.svg'),
-                  Material(
-                    type: MaterialType.transparency,
-                    child: TextField(
-                      controller: email,
-                      decoration: InputDecoration(
-                        border: InputBorder.none,
-                        filled: false,
-                        contentPadding: EdgeInsets.symmetric(horizontal: 15),
-                      ),
-                    ),
-                  ),
-                ],
-              ),
+              TextFieldWidget(email, 'Email',false),
 
-              Align(
-                alignment: AlignmentGeometry.centerLeft,
-                child: Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 8),
-                  child: Text(
-                    'Password',
-                    style: TextStyle(
-                      fontSize: 16,
-                      decoration: TextDecoration.none,
-                      color: Colors.black87,
-                    ),
-                  ),
-                ),
-              ),
-              Stack(
-                children: [
-                  SvgPicture.asset('assets/icons/Text.svg'),
-                  Material(
-                    type: MaterialType.transparency,
-                    child: TextField(
-                      controller: password,
-                      obscureText: true,
-                      decoration: InputDecoration(
-                        border: InputBorder.none,
-                        filled: false,
-                        contentPadding: EdgeInsets.symmetric(horizontal: 15),
-                      ),
-                    ),
-                  ),
-                ],
-              ),
+              TextFieldWidget(password, 'Password',true),
 
               Align(
                 alignment: AlignmentGeometry.centerRight,
@@ -172,7 +123,7 @@ class _LoginPageState extends State<LoginPage> {
                               color: Colors.white,
                             ),
                           )
-                        : Text('Login'),
+                        : Text('Login',style: TextStyle(fontFamily: 'Poppins'),),
                   ),
                 ),
               ),

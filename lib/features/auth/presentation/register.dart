@@ -4,6 +4,7 @@ import 'package:neo_os/features/auth/data/authforuser.dart';
 import 'package:neo_os/features/auth/domain/user.dart';
 import 'package:neo_os/features/home.dart';
 import 'package:neo_os/widgets/snackbar.dart';
+import 'package:neo_os/widgets/text.dart';
 
 class RegisterPage extends StatefulWidget {
   final VoidCallback? onToggle;
@@ -22,9 +23,6 @@ class _RegisterPageState extends State<RegisterPage> {
   bool _isLoading = false;
 
   void Register(BuildContext c) async {
-    setState(() {
-      _isLoading = true;
-    });
     if (username.text.isEmpty) {
       showCustomSnackBar(context, 'Username can\'t be empty');
       return;
@@ -37,11 +35,13 @@ class _RegisterPageState extends State<RegisterPage> {
       showCustomSnackBar(context, 'Password can\'t be empty');
       return;
     }
-
     if (password.text != confirmPassword.text) {
       showCustomSnackBar(context, 'Enter Same Password');
       return;
     }
+    setState(() {
+      _isLoading = true;
+    });
 
     try {
       User user = await registerWithUser(
@@ -57,7 +57,6 @@ class _RegisterPageState extends State<RegisterPage> {
         );
       }
     } catch (e) {
-      print(e.toString());
       showCustomSnackBar(context, e.toString());
     } finally {
       setState(() {
@@ -100,131 +99,13 @@ class _RegisterPageState extends State<RegisterPage> {
                 ),
               ),
 
-              Align(
-                alignment: AlignmentGeometry.centerLeft,
-                child: Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 8),
-                  child: Text(
-                    'Username',
-                    style: TextStyle(
-                      fontSize: 16,
-                      decoration: TextDecoration.none,
-                      color: Colors.black87,
-                    ),
-                  ),
-                ),
-              ),
-              Stack(
-                children: [
-                  SvgPicture.asset('assets/icons/Text.svg'),
-                  Material(
-                    type: MaterialType.transparency,
-                    child: TextField(
-                      controller: username,
-                      decoration: InputDecoration(
-                        border: InputBorder.none,
-                        filled: false,
-                        contentPadding: EdgeInsets.symmetric(horizontal: 15),
-                      ),
-                    ),
-                  ),
-                ],
-              ),
+              TextFieldWidget(username, 'Username',false),
 
-              Align(
-                alignment: AlignmentGeometry.centerLeft,
-                child: Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 8),
-                  child: Text(
-                    'Email',
-                    style: TextStyle(
-                      fontSize: 16,
-                      decoration: TextDecoration.none,
-                      color: Colors.black87,
-                    ),
-                  ),
-                ),
-              ),
-              Stack(
-                children: [
-                  SvgPicture.asset('assets/icons/Text.svg'),
-                  Material(
-                    type: MaterialType.transparency,
-                    child: TextField(
-                      controller: email,
-                      decoration: InputDecoration(
-                        border: InputBorder.none,
-                        filled: false,
-                        contentPadding: EdgeInsets.symmetric(horizontal: 15),
-                      ),
-                    ),
-                  ),
-                ],
-              ),
+              TextFieldWidget(email, 'Email',false),
 
-              Align(
-                alignment: AlignmentGeometry.centerLeft,
-                child: Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 8),
-                  child: Text(
-                    'Password',
-                    style: TextStyle(
-                      fontSize: 16,
-                      decoration: TextDecoration.none,
-                      color: Colors.black87,
-                    ),
-                  ),
-                ),
-              ),
-              Stack(
-                children: [
-                  SvgPicture.asset('assets/icons/Text.svg'),
-                  Material(
-                    type: MaterialType.transparency,
-                    child: TextField(
-                      controller: password,
-                      obscureText: true,
-                      decoration: InputDecoration(
-                        border: InputBorder.none,
-                        filled: false,
-                        contentPadding: EdgeInsets.symmetric(horizontal: 15),
-                      ),
-                    ),
-                  ),
-                ],
-              ),
+              TextFieldWidget(password, 'Password',true),
 
-              Align(
-                alignment: AlignmentGeometry.centerLeft,
-                child: Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 8),
-                  child: Text(
-                    'Confirm Password',
-                    style: TextStyle(
-                      fontSize: 15,
-                      decoration: TextDecoration.none,
-                      color: Colors.black87,
-                    ),
-                  ),
-                ),
-              ),
-              Stack(
-                children: [
-                  SvgPicture.asset('assets/icons/Text.svg'),
-                  Material(
-                    type: MaterialType.transparency,
-                    child: TextField(
-                      controller: confirmPassword,
-                      obscureText: true,
-                      decoration: InputDecoration(
-                        border: InputBorder.none,
-                        filled: false,
-                        contentPadding: EdgeInsets.symmetric(horizontal: 15),
-                      ),
-                    ),
-                  ),
-                ],
-              ),
+              TextFieldWidget(confirmPassword, 'Confirm Password',true),
 
               Align(
                 alignment: AlignmentGeometry.centerRight,
@@ -253,7 +134,7 @@ class _RegisterPageState extends State<RegisterPage> {
                               color: Colors.white,
                             ),
                           )
-                        : Text('Register'),
+                        : Text('Register',style: TextStyle(fontFamily: 'Poppins'),),
                   ),
                 ),
               ),
